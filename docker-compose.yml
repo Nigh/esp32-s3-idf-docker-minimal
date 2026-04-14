@@ -1,0 +1,30 @@
+services:
+  esp-dev:
+    image: xianii/esp32-s3-dev-slim:v5.5.3
+    container_name: esp32-s3-dev-slim
+    working_dir: /workspace
+    tty: true
+    stdin_open: true
+
+    volumes:
+      - /dev:/dev
+      - ./your_project_dir/:/workspace
+      - esp-idf-home:/root/.espressif
+      - vscode-extensions:/root/.vscode-server
+
+    device_cgroup_rules:
+      - 'c 188:* rmw'
+      - 'c 166:* rmw'
+      - 'c 189:* rmw'
+    group_add:
+      - "20"
+
+    environment:
+      IDF_PATH: /opt/esp/idf
+      TERM: xterm-256color
+
+    network_mode: host
+
+volumes:
+  esp-idf-home:
+  vscode-extensions:
