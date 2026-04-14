@@ -1,33 +1,48 @@
-# esp32-s3-idf-docker-slim
+# esp-idf-docker-slim
 
-ESP32-S3 的最小化 ESP-IDF 开发环境 Docker 镜像。
+[中文](README.zh.md)
 
-- Docker Hub 镜像：`xianii/esp32-s3-dev-slim`
-- 当前 IDF 版本来源：`Dockerfile` 中的 `ARG IDF_VERSION`（当前为 `v5.5.3`）
+A slim version of the official ESP-IDF Docker development environment, approximately 30% smaller than the official image.
+
+- Docker Hub image: `xianii/esp-idf-slim`
+- IDF version source: `ARG IDF_VERSION` in `Dockerfile` (currently `v5.5.3`)
 
 ---
 
-## 1. VS Code Dev Container 配置
+## 1. Quick Start (from Docker Hub)
 
-你可以在项目中新增 `.devcontainer/devcontainer.json`，示例如下：
+```bash
+docker compose pull
+docker compose run --rm esp-dev bash
+```
+
+Inside the container, you can run:
+
+```bash
+idf.py --version
+idf.py build
+```
+
+---
+
+## 2. Unified VS Code Dev Container Setup
+
+### 2.1 Create the config file
+
+Create this file in your project: `.devcontainer/devcontainer.json`
+
+Example:
 
 ```json
 {
-  "name": "ESP-IDF v5.5.3 (ultra-lean)",
-  "dockerComposeFile": "./docker-compose.yml",
+  "name": "ESP-IDF v5.5.3 (slim)",
+  "dockerComposeFile": ["../docker-compose.yml"],
   "service": "esp-dev",
   "workspaceFolder": "/workspace",
   "postCreateCommand": "bash -lc 'idf.py --version && python3 --version'",
-
   "shutdownAction": "stopCompose",
-
   "customizations": {
     "vscode": {
-      "settings": {
-        "terminal.integrated.defaultProfile.linux": "bash",
-        "files.eol": "\n",
-        "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools"
-      },
       "extensions": [
         "ms-vscode.cpptools",
         "ms-vscode.cmake-tools",
@@ -36,18 +51,43 @@ ESP32-S3 的最小化 ESP-IDF 开发环境 Docker 镜像。
       ]
     }
   },
-
   "remoteUser": "root"
 }
 ```
 
+### 2.2 Where should `docker-compose.yml` be placed?
+
+- By default, this assumes `docker-compose.yml` is in the project root.
+- Since `devcontainer.json` is under `.devcontainer/`, use `../docker-compose.yml`.
+
+### 2.3 Which directory is mapped by default? How to change it?
+
+Current default in `docker-compose.yml`:
+
+```yaml
+- ./:/workspace
+```
+
+Meaning: **the directory where `docker-compose.yml` is located (usually project root) is mounted to `/workspace` in container**.
+
+If you want to mount a different project directory:
+
+```yaml
+- /absolute/path/to/your_project:/workspace
+```
+
+### 2.4 Is `/dev` mapping required?
+
+- Build only: you can remove `- /dev:/dev`.
+- Flashing / serial debugging: keep it.
+
 ---
 
-## 2. 本地构建
+## 3. Local Build
 
-如果你要本地修改 Dockerfile 并测试：
+If you want to build and test the Docker locally:
 
 ```bash
-docker build -t esp32-s3-dev-slim:local .
-docker run --rm -it -v /absolute/path/to/your_project:/workspace esp32-s3-dev-slim:local bash
+docker build -t esp-idf-slim:local .
+docker run --rm -it -v /absolute/path/to/your_project:/workspace esp-idf-slim:local bash
 ```

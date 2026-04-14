@@ -1,14 +1,14 @@
 services:
   esp-dev:
-    image: xianii/esp32-s3-dev-slim:v5.5.3
-    container_name: esp32-s3-dev-slim
+    image: xianii/esp-idf-slim:v5.5.3
+    container_name: esp-idf-slim
     working_dir: /workspace
     tty: true
     stdin_open: true
 
     volumes:
       - /dev:/dev
-      - ./your_project_dir/:/workspace
+      - ./:/workspace
       - esp-idf-home:/root/.espressif
       - vscode-extensions:/root/.vscode-server
 

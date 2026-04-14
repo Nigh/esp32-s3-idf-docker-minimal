@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 env:
-  IMAGE_NAME: esp32-s3-dev-slim
+  IMAGE_NAME: esp-idf-slim
 
 jobs:
   build-and-push:
@@ -57,7 +57,7 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: |
-            org.opencontainers.image.title=esp32-s3-dev-slim
+            org.opencontainers.image.title=esp-idf-slim
             org.opencontainers.image.description=ESP32-S3 ESP-IDF development environment image
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
             org.opencontainers.image.revision=${{ github.sha }}

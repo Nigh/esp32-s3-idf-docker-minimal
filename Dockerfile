@@ -30,7 +30,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     xz-utils \
     && rm -rf /var/lib/apt/lists/*
 
-# 使用 xPack 二进制安装 cmake / ninja（避免引入完整开发包）
+# 使用 xPack 二进制安装 cmake / ninja（最小体积）
 # 若 xPack 资产名称变更导致 404，则自动回退到 apt 版本保证可构建
 RUN set -eux; \
     mkdir -p /opt/xpack/cmake /opt/xpack/ninja; \
@@ -50,16 +50,15 @@ RUN set -eux; \
     cmake --version; \
     ninja --version
 
-# 仅克隆指定版本 ESP-IDF（保留 .git，避免版本告警）
 RUN mkdir -p /opt/esp \
     && git clone --depth=1 --branch "${IDF_VERSION}" https://github.com/espressif/esp-idf.git "${IDF_PATH}" \
     && git -C "${IDF_PATH}" submodule update --init --recursive --depth 1
 
-# 仅安装 esp32s3 目标所需工具链（极限瘦身）
-RUN "${IDF_PATH}/install.sh" esp32s3 \
+# 安装所有目标工具链
+RUN "${IDF_PATH}/install.sh" \
     && python3 -m pip cache purge || true
 
-# shell 启动即自动加载 IDF 环境，不再手动 get_idf
+# shell 启动即自动加载 IDF 环境，避免每次手动 get_idf
 RUN printf '%s\n' \
     'export IDF_PATH=/opt/esp/idf' \
     'export IDF_TOOLS_PATH=/opt/esp' \
