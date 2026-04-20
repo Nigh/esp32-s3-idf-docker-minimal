@@ -2,7 +2,7 @@
 
 [中文](README.zh.md)
 
-A slim version of the official ESP-IDF Docker development environment, approximately 30% smaller than the official image.
+This is a slim Docker environment derived from the official ESP-IDF development image, with an image size roughly 30% smaller than the official setup.
 
 - Docker Hub image: `xianii/esp-idf-slim`
 - IDF version source: `ARG IDF_VERSION` in `Dockerfile` (currently `v5.5.3`)
@@ -41,6 +41,9 @@ Example:
   "workspaceFolder": "/workspace",
   "postCreateCommand": "bash -lc 'idf.py --version && python3 --version'",
   "shutdownAction": "stopCompose",
+  "containerEnv": {
+    "HOME": "/home/esp"
+  },
   "customizations": {
     "vscode": {
       "extensions": [
@@ -50,8 +53,7 @@ Example:
         "ms-vscode.makefile-tools"
       ]
     }
-  },
-  "remoteUser": "root"
+  }
 }
 ```
 
@@ -79,11 +81,11 @@ If you want to mount a different project directory:
 ### 2.4 Is `/dev` mapping required?
 
 - Build only: you can remove `- /dev:/dev`.
-- Flashing / serial debugging: keep it.
+- Flashing or serial debugging: keeping it is recommended.
 
 ---
 
-## 3. Local Build
+## 3. Local Build and Verification
 
 If you want to build and test the Docker locally:
 

@@ -1,7 +1,6 @@
 services:
   esp-dev:
     image: xianii/esp-idf-slim:v5.5.3
-    container_name: esp-idf-slim
     working_dir: /workspace
     tty: true
     stdin_open: true
@@ -9,8 +8,8 @@ services:
     volumes:
       - /dev:/dev
       - ./:/workspace
-      - esp-idf-home:/root/.espressif
-      - vscode-extensions:/root/.vscode-server
+      # 与仓库分离：HOME、.espressif、VS Code/Cursor 远端等均在此卷内，不污染 git
+      - esp-dev-home:/home/esp
 
     device_cgroup_rules:
       - 'c 188:* rmw'
@@ -20,11 +19,11 @@ services:
       - "20"
 
     environment:
+      HOME: /home/esp
       IDF_PATH: /opt/esp/idf
       TERM: xterm-256color
 
     network_mode: host
 
 volumes:
-  esp-idf-home:
-  vscode-extensions:
+  esp-dev-home:
