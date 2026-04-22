@@ -23,6 +23,15 @@ idf.py --version
 idf.py build
 ```
 
+镜像还内置了一组精简但高频的 AI/开发辅助工具链：
+
+- `rg`（`ripgrep`）：快速代码/文本检索
+- `fd`（`fd-find` 别名）：快速查找文件
+- `jq`：JSON 解析与处理
+- `less`：长输出分页查看
+- `lsof`、`procps`：进程与端口排查
+- `file`、`tree`：文件类型识别与目录结构速览
+
 ---
 
 ## 2. 统一使用 VS Code Dev Container

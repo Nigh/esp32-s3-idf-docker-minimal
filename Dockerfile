@@ -19,15 +19,24 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
     curl \
     dfu-util \
+    fd-find \
+    file \
     git \
+    jq \
     libffi-dev \
+    less \
+    lsof \
+    procps \
+    ripgrep \
     libssl-dev \
     libusb-1.0-0 \
     make \
     python3 \
     python3-pip \
     python3-venv \
+    tree \
     xz-utils \
+    && ln -sf /usr/bin/fdfind /usr/local/bin/fd \
     && rm -rf /var/lib/apt/lists/*
 
 # 使用 xPack 二进制安装 cmake / ninja（最小体积）

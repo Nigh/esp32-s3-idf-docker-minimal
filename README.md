@@ -23,6 +23,15 @@ idf.py --version
 idf.py build
 ```
 
+The image also includes a minimal AI/dev productivity toolchain:
+
+- `rg` (`ripgrep`): fast code/text search
+- `fd` (`fd-find` alias): fast file discovery
+- `jq`: JSON parsing and transformation
+- `less`: pager for long output
+- `lsof`, `procps`: process and port troubleshooting
+- `file`, `tree`: file inspection and quick directory overview
+
 ---
 
 ## 2. Unified VS Code Dev Container Setup
